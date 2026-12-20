@@ -28,15 +28,22 @@ jobs:
       - name: Inject custom background CSS
         run: |
           python -c "
-          import glob, os
+          import glob
           css = '''<style>
-          .jp-Notebook, .jp-WindowedPanel-outer, .jp-WindowedPanel-inner, .jp-MainAreaWidget > .jp-NotebookPanel {
-            background-image: linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.82)), url('../files/bg.jpg') !important;
+          /* Делаем внутренние слои ноутбука прозрачными, чтобы не перекрывали картинку */
+          .jp-Notebook, .jp-WindowedPanel-outer, .jp-WindowedPanel-inner, .jp-WindowedPanel-viewport {
+            background: transparent !important;
+            background-color: transparent !important;
+          }
+          /* Ставим картинку на главный контейнер страницы */
+          .jp-NotebookPanel, #jp-main-dock-panel {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.80), rgba(255, 255, 255, 0.80)), url('/first-exp/files/bg.jpg') !important;
             background-size: cover !important;
             background-position: center !important;
             background-attachment: fixed !important;
             background-repeat: no-repeat !important;
           }
+          /* Оформляем ячейки в виде аккуратных карточек */
           .jp-Cell {
             background-color: rgba(255, 255, 255, 0.94) !important;
             border-radius: 12px !important;
@@ -46,7 +53,7 @@ jobs:
           }
           </style></head>'''
           for folder in ['dist', '_output']:
-              for path in glob.glob(f'{folder}/**/index.html', recursive=True):
+              for path in glob.glob(f'{folder}/**/*.html', recursive=True):
                   with open(path, 'r', encoding='utf-8') as f:
                       html = f.read()
                   if '</head>' in html:
