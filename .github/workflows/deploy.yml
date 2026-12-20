@@ -27,12 +27,10 @@ jobs:
           jupyter lite build --contents content --output-dir dist
       - name: Inject custom background CSS
         run: |
-          cat << 'EOF' > custom_bg.html
-          <style>
-          .jp-Notebook,
-          .jp-WindowedPanel-outer,
-          .jp-WindowedPanel-inner,
-          .jp-MainAreaWidget > .jp-NotebookPanel {
+          python -c "
+          import glob, os
+          css = '''<style>
+          .jp-Notebook, .jp-WindowedPanel-outer, .jp-WindowedPanel-inner, .jp-MainAreaWidget > .jp-NotebookPanel {
             background-image: linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.82)), url('../files/bg.jpg') !important;
             background-size: cover !important;
             background-position: center !important;
@@ -46,10 +44,16 @@ jobs:
             padding: 10px !important;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06) !important;
           }
-          </style>
-          </head>
-          EOF
-          find _output -name "index.html" -exec sed -i -e '/<\/head>/r custom_bg.html' -e '/<\/head>/d' {} +    
+          </style></head>'''
+          for folder in ['dist', '_output']:
+              for path in glob.glob(f'{folder}/**/index.html', recursive=True):
+                  with open(path, 'r', encoding='utf-8') as f:
+                      html = f.read()
+                  if '</head>' in html:
+                      with open(path, 'w', encoding='utf-8') as f:
+                          f.write(html.replace('</head>', css, 1))
+                      print('Updated:', path)
+          "
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
