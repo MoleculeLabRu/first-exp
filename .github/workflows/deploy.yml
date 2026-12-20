@@ -37,7 +37,7 @@ jobs:
           }
           /* Ставим картинку на главный контейнер страницы */
           .jp-NotebookPanel, #jp-main-dock-panel {
-            background-image: linear-gradient(rgba(0, 0, 0, 0.20), rgba(0, 0, 0, 0.20)), url('/first-exp/files/bg.jpg') !important;
+            background-image: url('/first-exp/files/bg.jpg') !important;
             background-color: #FFFF00 !important;
             background-size: contain !important;
             background-position: center center !important;
