@@ -37,7 +37,7 @@ jobs:
           }
           /* Ставим картинку на главный контейнер страницы */
           .jp-NotebookPanel, #jp-main-dock-panel {
-            background-image: url('/first-exp/files/bg_hr.png') !important;
+            background-image: url('/first-exp/files/bg.png') !important;
             background-size: cover !important;
             background-position: center center !important;
             background-attachment: fixed !important;
