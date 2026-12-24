@@ -43,13 +43,36 @@ jobs:
             background-attachment: fixed !important;
             background-repeat: no-repeat !important;
           }
-          /* Оформляем ячейки в виде аккуратных карточек */
+          /* Оформляем обычные ячейки в виде аккуратных полупрозрачных карточек */
           .jp-Cell {
-            background-color: rgba(255, 255, 255, 0.94) !important;
+            background-color: rgba(255, 255, 255, 0.86) !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
             border-radius: 12px !important;
             margin-bottom: 14px !important;
-            padding: 10px !important;
+            padding: 10px 14px !important;
+            border: 2px solid transparent !important;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06) !important;
+            transition: all 0.2s ease !important;
+          }
+          /* Градиентная рамка вокруг активной ячейки */
+          .jp-Cell.jp-mod-active {
+            background: 
+              linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)) padding-box,
+              linear-gradient(135deg, #20D6C7 0%, #3589F5 50%, #8952E8 100%) border-box !important;
+            border: 2px solid transparent !important;
+            box-shadow: 0 8px 24px rgba(53, 137, 245, 0.16) !important;
+          }
+          /* Градиентный индикатор активной ячейки слева */
+          .jp-Cell.jp-mod-active .jp-Collapser {
+            background: linear-gradient(180deg, #20D6C7 0%, #3589F5 50%, #8952E8 100%) !important;
+            border-radius: 6px !important;
+          }
+          /* Скругляем область самого редактора кода */
+          .jp-InputArea-editor {
+            background-color: rgba(246, 248, 250, 0.9) !important;
+            border-radius: 8px !important;
+            border: 1px solid rgba(0, 0, 0, 0.06) !important;
           }
           </style></head>'''
           for folder in ['dist', '_output']:
