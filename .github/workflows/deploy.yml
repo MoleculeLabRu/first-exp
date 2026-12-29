@@ -30,20 +30,17 @@ jobs:
           python -c "
           import glob
           css = '''<style>
-          /* Делаем внутренние слои ноутбука прозрачными, чтобы не перекрывали картинку */
           .jp-Notebook, .jp-WindowedPanel-outer, .jp-WindowedPanel-inner, .jp-WindowedPanel-viewport {
             background: transparent !important;
             background-color: transparent !important;
           }
-          /* Ставим картинку на главный контейнер страницы */
           .jp-NotebookPanel, #jp-main-dock-panel {
-            background-image: url('/first-exp/files/bg.png') !important;
+            background-image: url('/files/bg.png') !important;
             background-size: cover !important;
             background-position: center center !important;
             background-attachment: fixed !important;
             background-repeat: no-repeat !important;
           }
-          /* Оформляем обычные ячейки в виде аккуратных полупрозрачных карточек */
           .jp-Cell {
             background-color: rgba(255, 255, 255, 0.86) !important;
             backdrop-filter: blur(8px) !important;
@@ -55,7 +52,6 @@ jobs:
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06) !important;
             transition: all 0.2s ease !important;
           }
-          /* Градиентная рамка вокруг активной ячейки */
           .jp-Cell.jp-mod-active {
             background: 
               linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)) padding-box,
@@ -63,12 +59,10 @@ jobs:
             border: 2px solid transparent !important;
             box-shadow: 0 8px 24px rgba(53, 137, 245, 0.16) !important;
           }
-          /* Градиентный индикатор активной ячейки слева */
           .jp-Cell.jp-mod-active .jp-Collapser {
             background: linear-gradient(180deg, #20D6C7 0%, #3589F5 50%, #8952E8 100%) !important;
             border-radius: 6px !important;
           }
-          /* Скругляем область самого редактора кода */
           .jp-InputArea-editor {
             background-color: rgba(246, 248, 250, 0.9) !important;
             border-radius: 8px !important;
@@ -77,8 +71,8 @@ jobs:
           </style></head>'''
           for folder in ['dist', '_output']:
               for path in glob.glob(f'{folder}/**/*.html', recursive=True):
-                  if path.replace('\\', '/').endswith('dist/index.html'):
-                      continue                  
+                  if path.replace('\\\\', '/').endswith('dist/index.html'):
+                      continue
                   with open(path, 'r', encoding='utf-8') as f:
                       html = f.read()
                   if '</head>' in html:
