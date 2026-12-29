@@ -77,6 +77,8 @@ jobs:
           </style></head>'''
           for folder in ['dist', '_output']:
               for path in glob.glob(f'{folder}/**/*.html', recursive=True):
+                  if path.replace('\\', '/').endswith('dist/index.html'):
+                      continue                  
                   with open(path, 'r', encoding='utf-8') as f:
                       html = f.read()
                   if '</head>' in html:
